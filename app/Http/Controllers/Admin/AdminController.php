@@ -36,6 +36,16 @@ class AdminController extends Controller
         ));
     }
 
+    public function orders()
+    {
+        $orders = Order::with(['customer', 'items.menuItem'])
+            ->withCount('items')
+            ->latest()
+            ->paginate(15);
+
+        return view('admin.orders.index', compact('orders'));
+    }
+
     public function analytics(Request $request)
     {
         $filter = $request->get('filter', 'all_time');
