@@ -123,67 +123,6 @@
       </div>
     </section>
 
-    <!-- ==========================================
-         SECTION 3: SETUP & ASSIGNMENT (UPDATED)
-         ========================================== -->
-    <section class="section">
-        <div class="section-header">
-            <h2 class="section-title">Setup & Assignment</h2>
-            <p class="section-subtitle">Manage kitchen staff and food pickup counters</p>
-        </div>
-        <div class="setup-grid">
-            
-            <!-- Card 1: Staff Management -->
-            <a href="{{ route('admin.staff.index') }}" class="setup-card">
-                <div class="setup-icon" style="background: rgba(59, 130, 246, 0.1); color: #2563EB;">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                        <circle cx="9" cy="7" r="4"/>
-                        <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
-                    </svg>
-                </div>
-                <div class="setup-content">
-                    <h3>Staff</h3>
-                    <p>Add or Edit Employees</p>
-                </div>
-                <div class="setup-arrow">→</div>
-            </a>
-
-            <!-- Card 2: Counter Management -->
-            <a href="{{ route('admin.counters.index') }}" class="setup-card">
-                <div class="setup-icon" style="background: rgba(20, 184, 166, 0.1); color: #0D9488;">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
-                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
-                    </svg>
-                </div>
-                <div class="setup-content">
-                    <h3>Counters</h3>
-                    <p>Manage Food Pickup Points</p>
-                </div>
-                <div class="setup-arrow">→</div>
-            </a>
-
-            <!-- Card 3: Mapping / Assignment -->
-            <a href="{{ route('admin.mapping.index') }}" class="setup-card">
-                <div class="setup-icon" style="background: rgba(139, 92, 246, 0.1); color: #7C3AED;">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="18" cy="5" r="3"/>
-                        <circle cx="6" cy="12" r="3"/>
-                        <circle cx="18" cy="19" r="3"/>
-                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-                    </svg>
-                </div>
-                <div class="setup-content">
-                    <h3>Mapping</h3>
-                    <p>Assign Staff to Counters</p>
-                </div>
-                <div class="setup-arrow">→</div>
-            </a>
-
-        </div>
-    </section>
 
     <!-- ==========================================
          SECTION 4: HIGHLIGHTS

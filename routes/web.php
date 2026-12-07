@@ -22,8 +22,6 @@ use App\Http\Controllers\Admin\MenuItemController;
 use App\Http\Controllers\Admin\CounterController;
 use App\Http\Controllers\Admin\StaffController as AdminStaffController;
 
-// Counter Staff Mapping Controller
-use App\Http\Controllers\Admin\CounterStaffController;
 
 // ✅ NEW ADD: Table Controller Import
 use App\Http\Controllers\Admin\TableController;
@@ -168,15 +166,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/orders', [AdminController::class, 'orders'])->name('orders.index');
 
         // ============================================================
-        // COUNTER STAFF & FOOD MAPPING ROUTES
         // ============================================================
-        Route::get('/mapping', [CounterStaffController::class, 'index'])->name('mapping.index');
-        Route::post('/mapping/assign', [CounterStaffController::class, 'assign'])->name('mapping.assign');
-        Route::post('/mapping/unassign', [CounterStaffController::class, 'unassign'])->name('mapping.unassign');
         
-        // ✅ NEW ADD: Food Mapping Routes
-        Route::post('/mapping/assign-food', [CounterStaffController::class, 'assignFood'])->name('mapping.assign-food');
-        Route::post('/mapping/unassign-food', [CounterStaffController::class, 'unassignFood'])->name('mapping.unassign-food');
     });
 
     // --------------------------------------------------------

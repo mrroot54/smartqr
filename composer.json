@@ -10,13 +10,16 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
+        "araminco/laravel-ai-mapper": "^1.2",
         "barryvdh/laravel-dompdf": "^3.1",
         "doctrine/dbal": "^4.4",
         "intervention/image": "^3.0",
         "laravel/framework": "^12.0",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^2.10.1",
-        "simplesoftwareio/simple-qrcode": "^4.2"
+        "simplesoftwareio/simple-qrcode": "^4.2",
+        "xul/laravel-project-map": "^1.0",
+        "zerofyi/laracontext": "^1.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

@@ -1,0 +1,3509 @@
+{
+    "projectName": "Laravel",
+    "laravelVersion": "12.54.1",
+    "environment": {
+        "environment": "local",
+        "debug_mode": true,
+        "timezone": "UTC",
+        "locale": "en",
+        "cache_driver": "file",
+        "queue_connection": "database",
+        "session_driver": "file",
+        "mail_mailer": "log"
+    },
+    "databaseSchema": {
+        "smartqr_local.cache": {
+            "columns": [
+                {
+                    "name": "key",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "value",
+                    "type_name": "mediumtext",
+                    "type": "mediumtext",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "expiration",
+                    "type_name": "int",
+                    "type": "int",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "cache_expiration_index",
+                    "columns": [
+                        "expiration"
+                    ],
+                    "type": "btree",
+                    "unique": false,
+                    "primary": false
+                },
+                {
+                    "name": "primary",
+                    "columns": [
+                        "key"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": true
+                }
+            ],
+            "foreign_keys": []
+        },
+        "smartqr_local.cache_locks": {
+            "columns": [
+                {
+                    "name": "key",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "owner",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "expiration",
+                    "type_name": "int",
+                    "type": "int",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "cache_locks_expiration_index",
+                    "columns": [
+                        "expiration"
+                    ],
+                    "type": "btree",
+                    "unique": false,
+                    "primary": false
+                },
+                {
+                    "name": "primary",
+                    "columns": [
+                        "key"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": true
+                }
+            ],
+            "foreign_keys": []
+        },
+        "smartqr_local.categories": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": true,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "name",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "slug",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "image",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "description",
+                    "type_name": "text",
+                    "type": "text",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "is_active",
+                    "type_name": "tinyint",
+                    "type": "tinyint(1)",
+                    "collation": null,
+                    "nullable": false,
+                    "default": "1",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "order",
+                    "type_name": "int",
+                    "type": "int",
+                    "collation": null,
+                    "nullable": false,
+                    "default": "0",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "created_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "updated_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "deleted_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "categories_slug_unique",
+                    "columns": [
+                        "slug"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": false
+                },
+                {
+                    "name": "primary",
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": true
+                }
+            ],
+            "foreign_keys": []
+        },
+        "smartqr_local.counters": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": true,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "name",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "code",
+                    "type_name": "varchar",
+                    "type": "varchar(10)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "is_active",
+                    "type_name": "tinyint",
+                    "type": "tinyint(1)",
+                    "collation": null,
+                    "nullable": false,
+                    "default": "1",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "created_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "updated_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "counters_code_unique",
+                    "columns": [
+                        "code"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": false
+                },
+                {
+                    "name": "primary",
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": true
+                }
+            ],
+            "foreign_keys": []
+        },
+        "smartqr_local.customers": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": true,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "name",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "mobile",
+                    "type_name": "varchar",
+                    "type": "varchar(15)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "email",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "created_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "updated_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "customers_mobile_unique",
+                    "columns": [
+                        "mobile"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": false
+                },
+                {
+                    "name": "primary",
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": true
+                }
+            ],
+            "foreign_keys": []
+        },
+        "smartqr_local.failed_jobs": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": true,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "uuid",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "connection",
+                    "type_name": "text",
+                    "type": "text",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "queue",
+                    "type_name": "text",
+                    "type": "text",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "payload",
+                    "type_name": "longtext",
+                    "type": "longtext",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "exception",
+                    "type_name": "longtext",
+                    "type": "longtext",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "failed_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": false,
+                    "default": "CURRENT_TIMESTAMP",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "failed_jobs_uuid_unique",
+                    "columns": [
+                        "uuid"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": false
+                },
+                {
+                    "name": "primary",
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": true
+                }
+            ],
+            "foreign_keys": []
+        },
+        "smartqr_local.job_batches": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "name",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "total_jobs",
+                    "type_name": "int",
+                    "type": "int",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "pending_jobs",
+                    "type_name": "int",
+                    "type": "int",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "failed_jobs",
+                    "type_name": "int",
+                    "type": "int",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "failed_job_ids",
+                    "type_name": "longtext",
+                    "type": "longtext",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "options",
+                    "type_name": "mediumtext",
+                    "type": "mediumtext",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "cancelled_at",
+                    "type_name": "int",
+                    "type": "int",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "created_at",
+                    "type_name": "int",
+                    "type": "int",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "finished_at",
+                    "type_name": "int",
+                    "type": "int",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "primary",
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": true
+                }
+            ],
+            "foreign_keys": []
+        },
+        "smartqr_local.jobs": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": true,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "queue",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "payload",
+                    "type_name": "longtext",
+                    "type": "longtext",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "attempts",
+                    "type_name": "tinyint",
+                    "type": "tinyint unsigned",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "reserved_at",
+                    "type_name": "int",
+                    "type": "int unsigned",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "available_at",
+                    "type_name": "int",
+                    "type": "int unsigned",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "created_at",
+                    "type_name": "int",
+                    "type": "int unsigned",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "jobs_queue_index",
+                    "columns": [
+                        "queue"
+                    ],
+                    "type": "btree",
+                    "unique": false,
+                    "primary": false
+                },
+                {
+                    "name": "primary",
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": true
+                }
+            ],
+            "foreign_keys": []
+        },
+        "smartqr_local.menu_items": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": true,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "category_id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "counter_id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "name",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "slug",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "description",
+                    "type_name": "text",
+                    "type": "text",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "ingredients",
+                    "type_name": "json",
+                    "type": "json",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "price",
+                    "type_name": "decimal",
+                    "type": "decimal(8,2)",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "original_price",
+                    "type_name": "decimal",
+                    "type": "decimal(8,2)",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "prep_time",
+                    "type_name": "int",
+                    "type": "int",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "image",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "is_veg",
+                    "type_name": "tinyint",
+                    "type": "tinyint(1)",
+                    "collation": null,
+                    "nullable": false,
+                    "default": "1",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "stock_quantity",
+                    "type_name": "int",
+                    "type": "int",
+                    "collation": null,
+                    "nullable": false,
+                    "default": "0",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "availability_status",
+                    "type_name": "enum",
+                    "type": "enum('available','few_left','out_of_stock')",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": "available",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "is_available",
+                    "type_name": "tinyint",
+                    "type": "tinyint(1)",
+                    "collation": null,
+                    "nullable": false,
+                    "default": "1",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "is_top_selling",
+                    "type_name": "tinyint",
+                    "type": "tinyint(1)",
+                    "collation": null,
+                    "nullable": false,
+                    "default": "0",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "is_special",
+                    "type_name": "tinyint",
+                    "type": "tinyint(1)",
+                    "collation": null,
+                    "nullable": false,
+                    "default": "0",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "is_recommended",
+                    "type_name": "tinyint",
+                    "type": "tinyint(1)",
+                    "collation": null,
+                    "nullable": false,
+                    "default": "0",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "created_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "updated_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "menu_items_category_id_foreign",
+                    "columns": [
+                        "category_id"
+                    ],
+                    "type": "btree",
+                    "unique": false,
+                    "primary": false
+                },
+                {
+                    "name": "menu_items_counter_id_foreign",
+                    "columns": [
+                        "counter_id"
+                    ],
+                    "type": "btree",
+                    "unique": false,
+                    "primary": false
+                },
+                {
+                    "name": "menu_items_slug_unique",
+                    "columns": [
+                        "slug"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": false
+                },
+                {
+                    "name": "primary",
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": true
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "name": "menu_items_category_id_foreign",
+                    "columns": [
+                        "category_id"
+                    ],
+                    "foreign_schema": "smartqr_local",
+                    "foreign_table": "categories",
+                    "foreign_columns": [
+                        "id"
+                    ],
+                    "on_update": "no action",
+                    "on_delete": "cascade"
+                },
+                {
+                    "name": "menu_items_counter_id_foreign",
+                    "columns": [
+                        "counter_id"
+                    ],
+                    "foreign_schema": "smartqr_local",
+                    "foreign_table": "counters",
+                    "foreign_columns": [
+                        "id"
+                    ],
+                    "on_update": "no action",
+                    "on_delete": "set null"
+                }
+            ]
+        },
+        "smartqr_local.migrations": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type_name": "int",
+                    "type": "int unsigned",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": true,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "migration",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "batch",
+                    "type_name": "int",
+                    "type": "int",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "primary",
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": true
+                }
+            ],
+            "foreign_keys": []
+        },
+        "smartqr_local.order_items": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": true,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "order_id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "menu_item_id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "counter_id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "quantity",
+                    "type_name": "int",
+                    "type": "int",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "unit_price",
+                    "type_name": "decimal",
+                    "type": "decimal(8,2)",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "total_price",
+                    "type_name": "decimal",
+                    "type": "decimal(10,2)",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "status",
+                    "type_name": "enum",
+                    "type": "enum('pending','preparing','ready','served')",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": "pending",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "is_cancelled",
+                    "type_name": "tinyint",
+                    "type": "tinyint(1)",
+                    "collation": null,
+                    "nullable": false,
+                    "default": "0",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "note",
+                    "type_name": "text",
+                    "type": "text",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "created_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "updated_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "order_items_counter_id_foreign",
+                    "columns": [
+                        "counter_id"
+                    ],
+                    "type": "btree",
+                    "unique": false,
+                    "primary": false
+                },
+                {
+                    "name": "order_items_menu_item_id_foreign",
+                    "columns": [
+                        "menu_item_id"
+                    ],
+                    "type": "btree",
+                    "unique": false,
+                    "primary": false
+                },
+                {
+                    "name": "order_items_order_id_foreign",
+                    "columns": [
+                        "order_id"
+                    ],
+                    "type": "btree",
+                    "unique": false,
+                    "primary": false
+                },
+                {
+                    "name": "primary",
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": true
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "name": "order_items_counter_id_foreign",
+                    "columns": [
+                        "counter_id"
+                    ],
+                    "foreign_schema": "smartqr_local",
+                    "foreign_table": "counters",
+                    "foreign_columns": [
+                        "id"
+                    ],
+                    "on_update": "no action",
+                    "on_delete": "cascade"
+                },
+                {
+                    "name": "order_items_menu_item_id_foreign",
+                    "columns": [
+                        "menu_item_id"
+                    ],
+                    "foreign_schema": "smartqr_local",
+                    "foreign_table": "menu_items",
+                    "foreign_columns": [
+                        "id"
+                    ],
+                    "on_update": "no action",
+                    "on_delete": "cascade"
+                },
+                {
+                    "name": "order_items_order_id_foreign",
+                    "columns": [
+                        "order_id"
+                    ],
+                    "foreign_schema": "smartqr_local",
+                    "foreign_table": "orders",
+                    "foreign_columns": [
+                        "id"
+                    ],
+                    "on_update": "no action",
+                    "on_delete": "cascade"
+                }
+            ]
+        },
+        "smartqr_local.orders": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": true,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "customer_id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "order_type",
+                    "type_name": "enum",
+                    "type": "enum('dine_in','takeaway','delivery')",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": "dine_in",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "table_number",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "order_number",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "subtotal",
+                    "type_name": "decimal",
+                    "type": "decimal(10,2)",
+                    "collation": null,
+                    "nullable": false,
+                    "default": "0.00",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "tax",
+                    "type_name": "decimal",
+                    "type": "decimal(10,2)",
+                    "collation": null,
+                    "nullable": false,
+                    "default": "0.00",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "total_amount",
+                    "type_name": "decimal",
+                    "type": "decimal(10,2)",
+                    "collation": null,
+                    "nullable": false,
+                    "default": "0.00",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "status",
+                    "type_name": "enum",
+                    "type": "enum('pending','confirmed','preparing','ready','completed','cancelled')",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": "pending",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "payment_status",
+                    "type_name": "enum",
+                    "type": "enum('pending','paid','failed')",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": "pending",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "notes",
+                    "type_name": "text",
+                    "type": "text",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "created_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "updated_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "deleted_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "orders_customer_id_foreign",
+                    "columns": [
+                        "customer_id"
+                    ],
+                    "type": "btree",
+                    "unique": false,
+                    "primary": false
+                },
+                {
+                    "name": "orders_order_number_unique",
+                    "columns": [
+                        "order_number"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": false
+                },
+                {
+                    "name": "primary",
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": true
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "name": "orders_customer_id_foreign",
+                    "columns": [
+                        "customer_id"
+                    ],
+                    "foreign_schema": "smartqr_local",
+                    "foreign_table": "customers",
+                    "foreign_columns": [
+                        "id"
+                    ],
+                    "on_update": "no action",
+                    "on_delete": "set null"
+                }
+            ]
+        },
+        "smartqr_local.password_reset_tokens": {
+            "columns": [
+                {
+                    "name": "email",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "token",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "created_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "primary",
+                    "columns": [
+                        "email"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": true
+                }
+            ],
+            "foreign_keys": []
+        },
+        "smartqr_local.personal_access_tokens": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": true,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "tokenable_type",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "tokenable_id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "name",
+                    "type_name": "text",
+                    "type": "text",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "token",
+                    "type_name": "varchar",
+                    "type": "varchar(64)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "abilities",
+                    "type_name": "text",
+                    "type": "text",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "last_used_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "expires_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "created_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "updated_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "personal_access_tokens_expires_at_index",
+                    "columns": [
+                        "expires_at"
+                    ],
+                    "type": "btree",
+                    "unique": false,
+                    "primary": false
+                },
+                {
+                    "name": "personal_access_tokens_token_unique",
+                    "columns": [
+                        "token"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": false
+                },
+                {
+                    "name": "personal_access_tokens_tokenable_type_tokenable_id_index",
+                    "columns": [
+                        "tokenable_type",
+                        "tokenable_id"
+                    ],
+                    "type": "btree",
+                    "unique": false,
+                    "primary": false
+                },
+                {
+                    "name": "primary",
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": true
+                }
+            ],
+            "foreign_keys": []
+        },
+        "smartqr_local.reviews": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": true,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "menu_item_id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "customer_name",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "rating",
+                    "type_name": "tinyint",
+                    "type": "tinyint",
+                    "collation": null,
+                    "nullable": false,
+                    "default": "5",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "comment",
+                    "type_name": "text",
+                    "type": "text",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "is_approved",
+                    "type_name": "tinyint",
+                    "type": "tinyint(1)",
+                    "collation": null,
+                    "nullable": false,
+                    "default": "0",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "created_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "updated_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "primary",
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": true
+                },
+                {
+                    "name": "reviews_menu_item_id_foreign",
+                    "columns": [
+                        "menu_item_id"
+                    ],
+                    "type": "btree",
+                    "unique": false,
+                    "primary": false
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "name": "reviews_menu_item_id_foreign",
+                    "columns": [
+                        "menu_item_id"
+                    ],
+                    "foreign_schema": "smartqr_local",
+                    "foreign_table": "menu_items",
+                    "foreign_columns": [
+                        "id"
+                    ],
+                    "on_update": "no action",
+                    "on_delete": "cascade"
+                }
+            ]
+        },
+        "smartqr_local.sessions": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "user_id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "ip_address",
+                    "type_name": "varchar",
+                    "type": "varchar(45)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "user_agent",
+                    "type_name": "text",
+                    "type": "text",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "payload",
+                    "type_name": "longtext",
+                    "type": "longtext",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "last_activity",
+                    "type_name": "int",
+                    "type": "int",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "primary",
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": true
+                },
+                {
+                    "name": "sessions_last_activity_index",
+                    "columns": [
+                        "last_activity"
+                    ],
+                    "type": "btree",
+                    "unique": false,
+                    "primary": false
+                },
+                {
+                    "name": "sessions_user_id_index",
+                    "columns": [
+                        "user_id"
+                    ],
+                    "type": "btree",
+                    "unique": false,
+                    "primary": false
+                }
+            ],
+            "foreign_keys": []
+        },
+        "smartqr_local.tables": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": true,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "table_number",
+                    "type_name": "int",
+                    "type": "int",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "qr_code",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "status",
+                    "type_name": "enum",
+                    "type": "enum('available','occupied')",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": "available",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "qr_image_path",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "created_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "updated_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "primary",
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": true
+                },
+                {
+                    "name": "tables_qr_code_unique",
+                    "columns": [
+                        "qr_code"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": false
+                },
+                {
+                    "name": "tables_table_number_unique",
+                    "columns": [
+                        "table_number"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": false
+                }
+            ],
+            "foreign_keys": []
+        },
+        "smartqr_local.users": {
+            "columns": [
+                {
+                    "name": "id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": true,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "name",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "email",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "profile_image",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "email_verified_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "password",
+                    "type_name": "varchar",
+                    "type": "varchar(255)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "role",
+                    "type_name": "enum",
+                    "type": "enum('admin','staff')",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": false,
+                    "default": "staff",
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "counter_id",
+                    "type_name": "bigint",
+                    "type": "bigint unsigned",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "remember_token",
+                    "type_name": "varchar",
+                    "type": "varchar(100)",
+                    "collation": "utf8mb4_unicode_ci",
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "created_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                },
+                {
+                    "name": "updated_at",
+                    "type_name": "timestamp",
+                    "type": "timestamp",
+                    "collation": null,
+                    "nullable": true,
+                    "default": null,
+                    "auto_increment": false,
+                    "comment": null,
+                    "generation": null
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "primary",
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": true
+                },
+                {
+                    "name": "users_counter_id_foreign",
+                    "columns": [
+                        "counter_id"
+                    ],
+                    "type": "btree",
+                    "unique": false,
+                    "primary": false
+                },
+                {
+                    "name": "users_email_unique",
+                    "columns": [
+                        "email"
+                    ],
+                    "type": "btree",
+                    "unique": true,
+                    "primary": false
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "name": "users_counter_id_foreign",
+                    "columns": [
+                        "counter_id"
+                    ],
+                    "foreign_schema": "smartqr_local",
+                    "foreign_table": "counters",
+                    "foreign_columns": [
+                        "id"
+                    ],
+                    "on_update": "no action",
+                    "on_delete": "set null"
+                }
+            ]
+        }
+    },
+    "directoryStructure": {
+        "app": {
+            "Providers": {
+                "AppServiceProvider.php": []
+            },
+            "Models": {
+                "OrderItem.php": [],
+                "Counter.php": [],
+                "MenuItem.php": [],
+                "Review.php": [],
+                "Category.php": [],
+                "Order.php": [],
+                "Customer.php": [],
+                "User.php": [],
+                "Table.php": []
+            },
+            "Console": {
+                "Commands": {
+                    "ImportMenuImages.php": []
+                }
+            },
+            "Http": {
+                "Middleware": {
+                    "EnsureEmailIsVerified.php": [],
+                    "CheckRole.php": []
+                },
+                "Controllers": {
+                    "Staff": {
+                        "StaffController.php": []
+                    },
+                    "Admin": {
+                        "StaffController.php": [],
+                        "AdminController.php": [],
+                        "MenuItemController.php.bak": [],
+                        "MenuItemController.php": [],
+                        "CounterStaffController.php": [],
+                        "CategoryController.php": [],
+                        "CounterController.php": [],
+                        "TableController.php": []
+                    },
+                    "Controller.php": [],
+                    "Customer": {
+                        "MenuController.php": [],
+                        "OrderController.php": [],
+                        "QRController.php": []
+                    },
+                    "Auth": {
+                        "PasswordResetLinkController.php": [],
+                        "VerifyEmailController.php": [],
+                        "NewPasswordController.php": [],
+                        "RegisteredUserController.php": [],
+                        "AuthController.php": [],
+                        "EmailVerificationNotificationController.php": [],
+                        "AuthenticatedSessionController.php": []
+                    }
+                },
+                "Requests": {
+                    "Auth": {
+                        "LoginRequest.php": []
+                    }
+                }
+            }
+        },
+        "routes": {
+            "console.php": [],
+            "api.php": [],
+            "auth.php": [],
+            "web.php": [],
+            "web.php.bak": []
+        },
+        "config": {
+            "sanctum.php": [],
+            "database.php": [],
+            "auth.php": [],
+            "session.php": [],
+            "cors.php": [],
+            "logging.php": [],
+            "snappy.php": [],
+            "cache.php": [],
+            "filesystems.php": [],
+            "app.php": [],
+            "queue.php": [],
+            "services.php": [],
+            "mail.php": []
+        },
+        "database/migrations": [],
+        "resources/views": []
+    },
+    "models": [
+        {
+            "class": "App\\Models\\Category",
+            "table": "categories",
+            "fillable": [
+                "name",
+                "slug",
+                "image",
+                "description",
+                "is_active",
+                "order"
+            ],
+            "guarded": [
+                "*"
+            ],
+            "hidden": [],
+            "casts": {
+                "id": "int"
+            },
+            "relationships": []
+        },
+        {
+            "class": "App\\Models\\Counter",
+            "table": "counters",
+            "fillable": [
+                "name",
+                "code",
+                "is_active"
+            ],
+            "guarded": [
+                "*"
+            ],
+            "hidden": [],
+            "casts": {
+                "id": "int"
+            },
+            "relationships": []
+        },
+        {
+            "class": "App\\Models\\Customer",
+            "table": "customers",
+            "fillable": [
+                "name",
+                "mobile",
+                "email"
+            ],
+            "guarded": [
+                "*"
+            ],
+            "hidden": [],
+            "casts": {
+                "id": "int"
+            },
+            "relationships": []
+        },
+        {
+            "class": "App\\Models\\MenuItem",
+            "table": "menu_items",
+            "fillable": [
+                "category_id",
+                "counter_id",
+                "name",
+                "slug",
+                "description",
+                "price",
+                "original_price",
+                "prep_time",
+                "ingredients",
+                "stock_quantity",
+                "is_available",
+                "is_veg",
+                "image",
+                "is_top_selling",
+                "is_special",
+                "is_recommended"
+            ],
+            "guarded": [
+                "*"
+            ],
+            "hidden": [],
+            "casts": {
+                "id": "int",
+                "is_available": "boolean",
+                "is_veg": "boolean",
+                "is_top_selling": "boolean",
+                "is_special": "boolean",
+                "is_recommended": "boolean",
+                "prep_time": "integer"
+            },
+            "relationships": []
+        },
+        {
+            "class": "App\\Models\\Order",
+            "table": "orders",
+            "fillable": [
+                "customer_id",
+                "order_type",
+                "table_number",
+                "order_number",
+                "subtotal",
+                "tax",
+                "total_amount",
+                "status",
+                "payment_status",
+                "notes"
+            ],
+            "guarded": [
+                "*"
+            ],
+            "hidden": [],
+            "casts": {
+                "id": "int"
+            },
+            "relationships": []
+        },
+        {
+            "class": "App\\Models\\OrderItem",
+            "table": "order_items",
+            "fillable": [
+                "order_id",
+                "menu_item_id",
+                "counter_id",
+                "quantity",
+                "unit_price",
+                "total_price",
+                "status",
+                "is_cancelled",
+                "note"
+            ],
+            "guarded": [
+                "*"
+            ],
+            "hidden": [],
+            "casts": {
+                "id": "int"
+            },
+            "relationships": []
+        },
+        {
+            "class": "App\\Models\\Review",
+            "table": "reviews",
+            "fillable": [
+                "menu_item_id",
+                "customer_name",
+                "rating",
+                "comment",
+                "is_approved"
+            ],
+            "guarded": [
+                "*"
+            ],
+            "hidden": [],
+            "casts": {
+                "id": "int"
+            },
+            "relationships": []
+        },
+        {
+            "class": "App\\Models\\Table",
+            "table": "tables",
+            "fillable": [
+                "table_number",
+                "qr_code",
+                "status",
+                "qr_image_path"
+            ],
+            "guarded": [
+                "*"
+            ],
+            "hidden": [],
+            "casts": {
+                "id": "int"
+            },
+            "relationships": []
+        },
+        {
+            "class": "App\\Models\\User",
+            "table": "users",
+            "fillable": [
+                "name",
+                "email",
+                "password",
+                "role",
+                "counter_id"
+            ],
+            "guarded": [
+                "*"
+            ],
+            "hidden": [
+                "password",
+                "remember_token"
+            ],
+            "casts": {
+                "id": "int"
+            },
+            "relationships": []
+        }
+    ],
+    "routes": [
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "/",
+            "name": "home",
+            "action": "Closure",
+            "middleware": [
+                "web"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/analytics",
+            "name": "admin.analytics.index",
+            "action": "App\\Http\\Controllers\\Admin\\AdminController@analytics",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/categories",
+            "name": "admin.categories.index",
+            "action": "App\\Http\\Controllers\\Admin\\CategoryController@index",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "POST",
+            "uri": "admin/categories",
+            "name": "admin.categories.store",
+            "action": "App\\Http\\Controllers\\Admin\\CategoryController@store",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/categories/create",
+            "name": "admin.categories.create",
+            "action": "App\\Http\\Controllers\\Admin\\CategoryController@create",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/categories/{category}",
+            "name": "admin.categories.show",
+            "action": "App\\Http\\Controllers\\Admin\\CategoryController@show",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "PUT|PATCH",
+            "uri": "admin/categories/{category}",
+            "name": "admin.categories.update",
+            "action": "App\\Http\\Controllers\\Admin\\CategoryController@update",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "DELETE",
+            "uri": "admin/categories/{category}",
+            "name": "admin.categories.destroy",
+            "action": "App\\Http\\Controllers\\Admin\\CategoryController@destroy",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/categories/{category}/edit",
+            "name": "admin.categories.edit",
+            "action": "App\\Http\\Controllers\\Admin\\CategoryController@edit",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/counters",
+            "name": "admin.counters.index",
+            "action": "App\\Http\\Controllers\\Admin\\CounterController@index",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "POST",
+            "uri": "admin/counters",
+            "name": "admin.counters.store",
+            "action": "App\\Http\\Controllers\\Admin\\CounterController@store",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/counters/create",
+            "name": "admin.counters.create",
+            "action": "App\\Http\\Controllers\\Admin\\CounterController@create",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/counters/{counter}",
+            "name": "admin.counters.show",
+            "action": "App\\Http\\Controllers\\Admin\\CounterController@show",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "PUT|PATCH",
+            "uri": "admin/counters/{counter}",
+            "name": "admin.counters.update",
+            "action": "App\\Http\\Controllers\\Admin\\CounterController@update",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "DELETE",
+            "uri": "admin/counters/{counter}",
+            "name": "admin.counters.destroy",
+            "action": "App\\Http\\Controllers\\Admin\\CounterController@destroy",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/counters/{counter}/edit",
+            "name": "admin.counters.edit",
+            "action": "App\\Http\\Controllers\\Admin\\CounterController@edit",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/dashboard",
+            "name": "admin.dashboard",
+            "action": "App\\Http\\Controllers\\Admin\\AdminController@dashboard",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/highlights",
+            "name": "admin.highlights.index",
+            "action": "App\\Http\\Controllers\\Admin\\AdminController@highlights",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/highlights/add/{type}",
+            "name": "admin.highlights.add",
+            "action": "App\\Http\\Controllers\\Admin\\AdminController@addHighlight",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/mapping",
+            "name": "admin.mapping.index",
+            "action": "App\\Http\\Controllers\\Admin\\CounterStaffController@index",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "POST",
+            "uri": "admin/mapping/assign",
+            "name": "admin.mapping.assign",
+            "action": "App\\Http\\Controllers\\Admin\\CounterStaffController@assign",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "POST",
+            "uri": "admin/mapping/assign-food",
+            "name": "admin.mapping.assign-food",
+            "action": "App\\Http\\Controllers\\Admin\\CounterStaffController@assignFood",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "POST",
+            "uri": "admin/mapping/unassign",
+            "name": "admin.mapping.unassign",
+            "action": "App\\Http\\Controllers\\Admin\\CounterStaffController@unassign",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "POST",
+            "uri": "admin/mapping/unassign-food",
+            "name": "admin.mapping.unassign-food",
+            "action": "App\\Http\\Controllers\\Admin\\CounterStaffController@unassignFood",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/menu-items",
+            "name": "admin.menu-items.index",
+            "action": "App\\Http\\Controllers\\Admin\\MenuItemController@index",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "POST",
+            "uri": "admin/menu-items",
+            "name": "admin.menu-items.store",
+            "action": "App\\Http\\Controllers\\Admin\\MenuItemController@store",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/menu-items/create",
+            "name": "admin.menu-items.create",
+            "action": "App\\Http\\Controllers\\Admin\\MenuItemController@create",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "POST",
+            "uri": "admin/menu-items/{id}/toggle-status",
+            "name": "admin.menu-items.toggle-status",
+            "action": "App\\Http\\Controllers\\Admin\\MenuItemController@toggleStatus",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "DELETE",
+            "uri": "admin/menu-items/{menuItem}/image",
+            "name": "admin.menu-items.image.destroy",
+            "action": "App\\Http\\Controllers\\Admin\\MenuItemController@destroyImage",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/menu-items/{menu_item}",
+            "name": "admin.menu-items.show",
+            "action": "App\\Http\\Controllers\\Admin\\MenuItemController@show",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "PUT|PATCH",
+            "uri": "admin/menu-items/{menu_item}",
+            "name": "admin.menu-items.update",
+            "action": "App\\Http\\Controllers\\Admin\\MenuItemController@update",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "DELETE",
+            "uri": "admin/menu-items/{menu_item}",
+            "name": "admin.menu-items.destroy",
+            "action": "App\\Http\\Controllers\\Admin\\MenuItemController@destroy",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/menu-items/{menu_item}/edit",
+            "name": "admin.menu-items.edit",
+            "action": "App\\Http\\Controllers\\Admin\\MenuItemController@edit",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/orders",
+            "name": "admin.orders.index",
+            "action": "App\\Http\\Controllers\\Admin\\AdminController@orders",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/profile",
+            "name": "admin.profile.edit",
+            "action": "App\\Http\\Controllers\\Admin\\AdminController@editProfile",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "PUT",
+            "uri": "admin/profile",
+            "name": "admin.profile.update",
+            "action": "App\\Http\\Controllers\\Admin\\AdminController@updateProfile",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/staff",
+            "name": "admin.staff.index",
+            "action": "App\\Http\\Controllers\\Admin\\StaffController@index",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "POST",
+            "uri": "admin/staff",
+            "name": "admin.staff.store",
+            "action": "App\\Http\\Controllers\\Admin\\StaffController@store",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/staff/create",
+            "name": "admin.staff.create",
+            "action": "App\\Http\\Controllers\\Admin\\StaffController@create",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/staff/{staff}",
+            "name": "admin.staff.show",
+            "action": "App\\Http\\Controllers\\Admin\\StaffController@show",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "PUT|PATCH",
+            "uri": "admin/staff/{staff}",
+            "name": "admin.staff.update",
+            "action": "App\\Http\\Controllers\\Admin\\StaffController@update",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "DELETE",
+            "uri": "admin/staff/{staff}",
+            "name": "admin.staff.destroy",
+            "action": "App\\Http\\Controllers\\Admin\\StaffController@destroy",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/staff/{staff}/edit",
+            "name": "admin.staff.edit",
+            "action": "App\\Http\\Controllers\\Admin\\StaffController@edit",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/tables",
+            "name": "admin.tables.index",
+            "action": "App\\Http\\Controllers\\Admin\\TableController@index",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "POST",
+            "uri": "admin/tables",
+            "name": "admin.tables.store",
+            "action": "App\\Http\\Controllers\\Admin\\TableController@store",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/tables/create",
+            "name": "admin.tables.create",
+            "action": "App\\Http\\Controllers\\Admin\\TableController@create",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/tables/{table}",
+            "name": "admin.tables.show",
+            "action": "App\\Http\\Controllers\\Admin\\TableController@show",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "PUT|PATCH",
+            "uri": "admin/tables/{table}",
+            "name": "admin.tables.update",
+            "action": "App\\Http\\Controllers\\Admin\\TableController@update",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "DELETE",
+            "uri": "admin/tables/{table}",
+            "name": "admin.tables.destroy",
+            "action": "App\\Http\\Controllers\\Admin\\TableController@destroy",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "admin/tables/{table}/edit",
+            "name": "admin.tables.edit",
+            "action": "App\\Http\\Controllers\\Admin\\TableController@edit",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:admin"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "cart",
+            "name": "cart.view",
+            "action": "App\\Http\\Controllers\\Customer\\OrderController@viewCart",
+            "middleware": [
+                "web"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "POST",
+            "uri": "cart/add",
+            "name": "cart.add",
+            "action": "App\\Http\\Controllers\\Customer\\OrderController@addToCart",
+            "middleware": [
+                "web"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "POST",
+            "uri": "cart/remove",
+            "name": "cart.remove",
+            "action": "App\\Http\\Controllers\\Customer\\OrderController@removeFromCart",
+            "middleware": [
+                "web"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "checkout",
+            "name": "checkout",
+            "action": "App\\Http\\Controllers\\Customer\\OrderController@checkout",
+            "middleware": [
+                "web"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "download-bill/{order}",
+            "name": "bill.download",
+            "action": "App\\Http\\Controllers\\Customer\\OrderController@downloadBill",
+            "middleware": [
+                "web"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "POST",
+            "uri": "load-more-reviews",
+            "name": "customer.review.load-more",
+            "action": "App\\Http\\Controllers\\Customer\\MenuController@loadMoreReviews",
+            "middleware": [
+                "web"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "login",
+            "name": "login",
+            "action": "App\\Http\\Controllers\\Auth\\AuthController@showLoginForm",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "POST",
+            "uri": "login",
+            "name": "login.post",
+            "action": "App\\Http\\Controllers\\Auth\\AuthController@login",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "POST",
+            "uri": "logout",
+            "name": "logout",
+            "action": "App\\Http\\Controllers\\Auth\\AuthController@logout",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "menu",
+            "name": "customer.menu",
+            "action": "App\\Http\\Controllers\\Customer\\MenuController@customerIndex",
+            "middleware": [
+                "web"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "menu/{slug}",
+            "name": "customer.menu.show",
+            "action": "App\\Http\\Controllers\\Customer\\MenuController@show",
+            "middleware": [
+                "web"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "order-success/{order}",
+            "name": "order.success",
+            "action": "App\\Http\\Controllers\\Customer\\OrderController@orderSuccess",
+            "middleware": [
+                "web"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "POST",
+            "uri": "order/place",
+            "name": "order.place",
+            "action": "App\\Http\\Controllers\\Customer\\OrderController@placeOrder",
+            "middleware": [
+                "web"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "print-bill/{order}",
+            "name": "bill.print",
+            "action": "App\\Http\\Controllers\\Customer\\OrderController@printBill",
+            "middleware": [
+                "web"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "sanctum/csrf-cookie",
+            "name": "sanctum.csrf-cookie",
+            "action": "Laravel\\Sanctum\\Http\\Controllers\\CsrfCookieController@show",
+            "middleware": [
+                "web"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "scan",
+            "name": "scan.menu",
+            "action": "App\\Http\\Controllers\\Customer\\QRController@processScan",
+            "middleware": [
+                "web"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "POST",
+            "uri": "staff/complete-order",
+            "name": "staff.order.complete",
+            "action": "App\\Http\\Controllers\\Staff\\StaffController@completeOrder",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:staff"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "staff/dashboard",
+            "name": "staff.dashboard",
+            "action": "App\\Http\\Controllers\\Staff\\StaffController@dashboard",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:staff"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "staff/dashboard/live",
+            "name": "staff.dashboard.live",
+            "action": "App\\Http\\Controllers\\Staff\\StaffController@liveOrders",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:staff"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "POST",
+            "uri": "staff/order-item/update-status",
+            "name": "staff.order-item.updateStatus",
+            "action": "App\\Http\\Controllers\\Staff\\StaffController@updateItemStatus",
+            "middleware": [
+                "web",
+                "Illuminate\\Auth\\Middleware\\Authenticate",
+                "App\\Http\\Middleware\\CheckRole:staff"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "storage/{path}",
+            "name": "storage.local",
+            "action": "Closure",
+            "middleware": []
+        },
+        {
+            "domain": null,
+            "method": "PUT",
+            "uri": "storage/{path}",
+            "name": "storage.local.upload",
+            "action": "Closure",
+            "middleware": []
+        },
+        {
+            "domain": null,
+            "method": "POST",
+            "uri": "submit-review",
+            "name": "customer.review.submit",
+            "action": "App\\Http\\Controllers\\Customer\\MenuController@submitReview",
+            "middleware": [
+                "web"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "table/{table?}",
+            "name": "table.scan",
+            "action": "App\\Http\\Controllers\\Customer\\QRController@processQR",
+            "middleware": [
+                "web"
+            ]
+        },
+        {
+            "domain": null,
+            "method": "GET|HEAD",
+            "uri": "up",
+            "name": null,
+            "action": "Closure",
+            "middleware": []
+        }
+    ],
+    "composerDependencies": {
+        "require": {
+            "php": "^8.2",
+            "araminco/laravel-ai-mapper": "^1.2",
+            "barryvdh/laravel-dompdf": "^3.1",
+            "doctrine/dbal": "^4.4",
+            "intervention/image": "^3.0",
+            "laravel/framework": "^12.0",
+            "laravel/sanctum": "^4.0",
+            "laravel/tinker": "^2.10.1",
+            "simplesoftwareio/simple-qrcode": "^4.2",
+            "xul/laravel-project-map": "^1.0"
+        },
+        "require-dev": {
+            "fakerphp/faker": "^1.23",
+            "laravel/breeze": "^2.3",
+            "laravel/pail": "^1.2.2",
+            "laravel/pint": "^1.24",
+            "laravel/sail": "^1.41",
+            "mockery/mockery": "^1.6",
+            "nunomaduro/collision": "^8.6",
+            "phpunit/phpunit": "^11.5.3"
+        },
+        "installed_versions": {
+            "araminco/laravel-ai-mapper": "v1.2.3",
+            "bacon/bacon-qr-code": "2.0.8",
+            "barryvdh/laravel-dompdf": "v3.1.2",
+            "brick/math": "0.14.8",
+            "carbonphp/carbon-doctrine-types": "3.2.0",
+            "dasprid/enum": "1.0.7",
+            "dflydev/dot-access-data": "v3.0.3",
+            "doctrine/dbal": "4.4.3",
+            "doctrine/deprecations": "1.1.6",
+            "doctrine/inflector": "2.1.0",
+            "doctrine/lexer": "3.0.1",
+            "dompdf/dompdf": "v3.1.5",
+            "dompdf/php-font-lib": "1.0.2",
+            "dompdf/php-svg-lib": "1.0.2",
+            "dragonmantank/cron-expression": "v3.6.0",
+            "egulias/email-validator": "4.0.4",
+            "fruitcake/php-cors": "v1.4.0",
+            "graham-campbell/result-type": "v1.1.4",
+            "guzzlehttp/guzzle": "7.10.0",
+            "guzzlehttp/promises": "2.3.0",
+            "guzzlehttp/psr7": "2.9.0",
+            "guzzlehttp/uri-template": "v1.0.5",
+            "intervention/gif": "4.2.4",
+            "intervention/image": "3.11.7",
+            "laravel/framework": "v12.54.1",
+            "laravel/prompts": "v0.3.14",
+            "laravel/sanctum": "v4.3.1",
+            "laravel/serializable-closure": "v2.0.10",
+            "laravel/tinker": "v2.11.1",
+            "league/commonmark": "2.8.1",
+            "league/config": "v1.2.0",
+            "league/flysystem": "3.32.0",
+            "league/flysystem-local": "3.31.0",
+            "league/mime-type-detection": "1.16.0",
+            "league/uri": "7.8.0",
+            "league/uri-interfaces": "7.8.0",
+            "masterminds/html5": "2.10.0",
+            "monolog/monolog": "3.10.0",
+            "nesbot/carbon": "3.11.3",
+            "nette/schema": "v1.3.5",
+            "nette/utils": "v4.1.3",
+            "nikic/php-parser": "v5.7.0",
+            "nunomaduro/termwind": "v2.4.0",
+            "phpoption/phpoption": "1.9.5",
+            "psr/cache": "3.0.0",
+            "psr/clock": "1.0.0",
+            "psr/container": "2.0.2",
+            "psr/event-dispatcher": "1.0.0",
+            "psr/http-client": "1.0.3",
+            "psr/http-factory": "1.1.0",
+            "psr/http-message": "2.0",
+            "psr/log": "3.0.2",
+            "psr/simple-cache": "3.0.0",
+            "psy/psysh": "v0.12.21",
+            "ralouphie/getallheaders": "3.0.3",
+            "ramsey/collection": "2.1.1",
+            "ramsey/uuid": "4.9.2",
+            "sabberworm/php-css-parser": "v9.3.0",
+            "simplesoftwareio/simple-qrcode": "4.2.0",
+            "symfony/clock": "v8.0.0",
+            "symfony/console": "v7.4.7",
+            "symfony/css-selector": "v8.0.6",
+            "symfony/deprecation-contracts": "v3.6.0",
+            "symfony/error-handler": "v7.4.4",
+            "symfony/event-dispatcher": "v8.0.4",
+            "symfony/event-dispatcher-contracts": "v3.6.0",
+            "symfony/finder": "v7.4.6",
+            "symfony/http-foundation": "v7.4.7",
+            "symfony/http-kernel": "v7.4.7",
+            "symfony/mailer": "v7.4.6",
+            "symfony/mime": "v7.4.7",
+            "symfony/polyfill-ctype": "v1.33.0",
+            "symfony/polyfill-intl-grapheme": "v1.33.0",
+            "symfony/polyfill-intl-idn": "v1.33.0",
+            "symfony/polyfill-intl-normalizer": "v1.33.0",
+            "symfony/polyfill-mbstring": "v1.33.0",
+            "symfony/polyfill-php80": "v1.33.0",
+            "symfony/polyfill-php83": "v1.33.0",
+            "symfony/polyfill-php84": "v1.33.0",
+            "symfony/polyfill-php85": "v1.33.0",
+            "symfony/polyfill-uuid": "v1.33.0",
+            "symfony/process": "v7.4.5",
+            "symfony/routing": "v7.4.6",
+            "symfony/service-contracts": "v3.6.1",
+            "symfony/string": "v8.0.6",
+            "symfony/translation": "v8.0.6",
+            "symfony/translation-contracts": "v3.6.1",
+            "symfony/uid": "v7.4.4",
+            "symfony/var-dumper": "v7.4.6",
+            "thecodingmachine/safe": "v3.4.0",
+            "tijsverkoyen/css-to-inline-styles": "v2.4.0",
+            "vlucas/phpdotenv": "v5.6.3",
+            "voku/portable-ascii": "2.0.3",
+            "xul/laravel-project-map": "v1.0.0"
+        }
+    },
+    "filament": null,
+    "scheduledCommands": [],
+    "eventListeners": []
+}
