@@ -21,8 +21,6 @@ class AdminController extends Controller
     {
         $totalCategories = Category::count();
         $totalMenuItems = MenuItem::count();
-        $totalStaff = User::where('role', 'staff')->count();
-        $totalCounters = Counter::count();
         $totalOrders = Order::count();
         $totalRevenue = Order::sum('total_amount'); 
 
@@ -31,7 +29,7 @@ class AdminController extends Controller
         $totalRecommended = MenuItem::where('is_recommended', 1)->count();
 
         return view('admin.dashboard', compact(
-            'totalCategories', 'totalMenuItems', 'totalStaff', 'totalCounters',
+            'totalCategories', 'totalMenuItems',
             'totalOrders', 'totalRevenue', 'totalTopSelling', 'totalSpecial', 'totalRecommended'
         ));
     }
